@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTEM — Личный сайт</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    color: #151515;
+    overflow-x: hidden;
+}
+
+header {
+    height: 85px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee;
+    background: rgba(255,255,255,.9);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span { color: #35cdb7; }
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover { color: #35cdb7; }
+
+.hero {
+    min-height: 680px;
+    padding: 100px 10%;
+    display: flex;
+    align-items: center;
+    background:
+    radial-gradient(circle at 85% 30%, #d5fff7, transparent 30%),
+    #fff;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 850px;
+    animation: appear 1s ease;
+}
+
+.label {
+    color: #25bca8;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(60px, 10vw, 125px);
+    line-height: .9;
+    letter-spacing: -8px;
+    font-weight: 900;
+}
+
+h1 span { color: #35cdb7; }
+
+.hero p {
+    color: #777;
+    font-size: 19px;
+    line-height: 1.7;
+    margin-top: 30px;
+    max-width: 550px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 35px;
+    background: #151515;
+    color: white;
+    padding: 18px 30px;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #35cdb7;
+    color: #111;
+    transform: translateY(-5px);
+}
+
+.hero-number {
+    position: absolute;
+    right: 8%;
+    bottom: 40px;
+    color: #f3f3f3;
+    font-size: 120px;
+    font-weight: 900;
+}
+
+section { padding: 100px 10%; }
+
+.about {
+    background: #f8faf9;
+}
+
+h2 {
+    font-size: clamp(38px, 6vw, 65px);
+    letter-spacing: -3px;
+    margin-bottom: 30px;
+}
+
+.description {
+    color: #777;
+    font-size: 19px;
+    line-height: 1.9;
+    max-width: 750px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.card {
+    padding: 35px;
+    min-height: 200px;
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 25px;
+    transition: .4s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #35cdb7;
+    box-shadow: 0 20px 50px #0000000c;
+}
+
+.icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #888;
+    line-height: 1.7;
+}
+
+.food {
+    background: #f8faf9;
+}
+
+.food-card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    border: 1px solid #eee;
+    transition: .3s;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+}
+
+.food-card .icon { font-size: 55px; }
+
+.food-card h3 {
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.food-card p { color: #888; }
+
+.quote {
+    text-align: center;
+    padding: 130px 10%;
+}
+
+.quote h2 {
+    line-height: 1.3;
+}
+
+.quote span { color: #35cdb7; }
+
+footer {
+    background: #151515;
+    color: white;
+    padding: 45px 10%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer p {
+    color: #888;
+    font-size: 13px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:650px) {
+    header { padding: 0 6%; }
+    nav { gap: 12px; }
+    nav a { font-size: 11px; }
+    .hero { padding: 80px 7%; min-height: 600px; }
+    h1 { letter-spacing: -4px; }
+    section { padding: 75px 7%; }
+    .grid { grid-template-columns: 1fr; }
+    .hero-number { font-size: 65px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AG<span>.</span> SPACE</div>
+    <nav>
+        <a href="#about">Обо мне</a>
+        <a href="#interests">Интересы</a>
+        <a href="#food">Любимое</a>
+    </nav>
+</header>
+
+<main>
+
+<div class="hero">
+    <div class="hero-content">
+        <div class="label">// PERSONAL WEBSITE</div>
+
+        <h1>ARTEM<br><span>GORDIENKO.</span></h1>
+
+        <p>
+            Добро пожаловать в моё личное пространство.
+            Здесь ты узнаешь немного больше обо мне,
+            моих интересах и любимых вещах.
+        </p>
+
+        <a href="#about" class="button">Открыть мой мир →</a>
+    </div>
+
+    <div class="hero-number">01</div>
+</div>
+
+<section class="about reveal" id="about">
+    <div class="label">// 01 — ABOUT ME</div>
+    <h2>Кто я?</h2>
+
+    <p class="description">
+        Меня зовут Артём Гордиенко.
+        Я живу в городе Вичуга Ивановской области.
+        У меня есть свои увлечения, любимые блюда
+        и вещи, которые делают мою жизнь интереснее.
+        Это мой небольшой цифровой мир.
+    </p>
+</section>
+
+<section id="interests" class="reveal">
+    <div class="label">// 02 — MY INTERESTS</div>
+    <h2>Мои интересы.</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <div class="icon">🏊</div>
+            <h3>Плавание</h3>
+            <p>
+                Одно из моих увлечений.
+                Спорт, движение и активность.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">📍</div>
+            <h3>Вичуга</h3>
+            <p>
+                Мой родной город в Ивановской области.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🤍</div>
+            <h3>Белый цвет</h3>
+            <p>
+                Мой любимый цвет.
+                Чистота, простота и минимализм.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">✨</div>
+            <h3>Мой стиль</h3>
+            <p>
+                Быть собой, развиваться и открывать новое.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<section class="food reveal" id="food">
+    <div class="label">// 03 — FAVORITE FOOD</div>
+    <h2>Мои любимые блюда.</h2>
+
+    <div class="grid">
+
+        <div class="food-card">
+            <div class="icon">🍝</div>
+            <h3>Карбонара</h3>
+            <p>Одно из моих любимых блюд.</p>
+        </div>
+
+        <div class="food-card">
+            <div class="icon">🦑</div>
+            <h3>Салат с кальмаром</h3>
+            <p>Ещё одно любимое блюдо.</p>
+        </div>
+
+    </div>
+</section>
+
+<div class="quote reveal">
+    <div class="label">// 04 — MY WORLD</div>
+    <h2>
+        Не нужно быть<br>
+        похожим на других.<br>
+        <span>Создавай свою историю.</span>
+    </h2>
+</div>
+
+</main>
+
+<footer>
+    <div class="logo">AG<span>.</span> SPACE</div>
+    <p>Personal website · 2026</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => {
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>
+
+HTML
